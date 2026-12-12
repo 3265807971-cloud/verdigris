@@ -4,7 +4,7 @@
 
 Verdigris 由一个轻量 **LLM 接入网关（Gateway）** 与一个 **混合检索调度引擎（Engine）** 组成。它与聊天客户端、底层大模型完全解耦——任何支持 OpenAI 兼容接口的前端只要指向网关，即可接入长期记忆，并在更换不同大模型时完整保留过往经历。
 
-- 在线交互式架构图与小白术语词典：[`docs/index.html`](./docs/index.html)（支持直接部署为 GitHub Pages）
+- 在线交互式架构图与小白术语词典：**[https://3265807971-cloud.github.io/verdigris/](https://3265807971-cloud.github.io/verdigris/)**（源码位于 [`docs/index.html`](./docs/index.html)）
 - 为什么要删掉这些功能：[`docs/design-decisions.md`](./docs/design-decisions.md)
 - 刚入门先看概念翻译：[`docs/glossary.md`](./docs/glossary.md)
 
@@ -175,14 +175,14 @@ node tests/verify_gateway.js
 
 ---
 
-## 本地预览展示页
+## 在线交互式展示页（GitHub Pages）
 
-直接用浏览器打开 [`docs/index.html`](./docs/index.html) 即可查看双视角交互式架构图与小白术语词典：
-- 直达记忆体系架构（概念层）：`docs/index.html#memory`
-- 直达系统技术架构（工程层）：`docs/index.html#layers`
-- 直达单轮闭环图：`docs/index.html#flow`
-- 直达设计取舍录：`docs/index.html#decisions`
-- 直达小白术语词典：`docs/index.html#glossary`
+直接打开 **[https://3265807971-cloud.github.io/verdigris/](https://3265807971-cloud.github.io/verdigris/)**（或本地打开 [`docs/index.html`](./docs/index.html)）即可查看双视角交互式架构图与小白术语词典：
+- 直达记忆体系架构（概念层）：https://3265807971-cloud.github.io/verdigris/#memory
+- 直达系统技术架构（工程层）：https://3265807971-cloud.github.io/verdigris/#layers
+- 直达单轮闭环图：https://3265807971-cloud.github.io/verdigris/#flow
+- 直达设计取舍录：https://3265807971-cloud.github.io/verdigris/#decisions
+- 直达小白术语词典：https://3265807971-cloud.github.io/verdigris/#glossary
 
 ---
 
