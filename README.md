@@ -4,6 +4,7 @@
 
 Verdigris 由一个轻量 **LLM 接入网关（Gateway）** 与一个 **混合检索调度引擎（Engine）** 组成。它与聊天客户端、底层大模型完全解耦——任何支持 OpenAI 兼容接口的前端只要指向网关，即可接入长期记忆，并在更换不同大模型时完整保留过往经历。
 
+- 设计理念与记忆架构总结全文：[`docs/philosophy.md`](./docs/philosophy.md)（为什么叫铜绿、为什么保留黑箱、六条设计原则）
 - 在线交互式架构图与小白术语词典：**[https://3265807971-cloud.github.io/verdigris/](https://3265807971-cloud.github.io/verdigris/)**（源码位于 [`docs/index.html`](./docs/index.html)）
 - 为什么要删掉这些功能：[`docs/design-decisions.md`](./docs/design-decisions.md)
 - 刚入门先看概念翻译：[`docs/glossary.md`](./docs/glossary.md)
@@ -108,6 +109,7 @@ verdigris/
 ├── README.md                 # 项目总览、双视角架构与致谢说明
 ├── LICENSE                   # MIT 开源协议（保留上游 OmbreBrain-folio 版权声明）
 ├── docs/
+│   ├── philosophy.md         # Verdigris 记忆哲学与架构总结全文
 │   ├── index.html            # 交互式架构图 + 内置独立小白术语词典（可托管 GitHub Pages）
 │   ├── design-decisions.md   # 每项功能删减背后的真实取舍原因
 │   ├── glossary.md           # 独立的小白常见专业词汇大白话对照表
@@ -189,15 +191,15 @@ node tests/verify_gateway.js
 ## 上游致谢、灵感来源与许可说明
 
 - **直接上游二改基座（MIT License）**：
-  - [OmbreBrain-folio（Ombre-Brain）](https://github.com/ceshihaox-dotcom/OmbreBrain-folio)（`Copyright (c) 2026 P0lar1zzZ`）
+  - 鹤见老师的 **Ombre-Brain** 与小圆老师的 [OmbreBrain-folio](https://github.com/ceshihaox-dotcom/OmbreBrain-folio)（`Copyright (c) 2026 P0lar1zzZ`）
   - 本项目核心引擎基于 Ombre-Brain 的“纯 Markdown 卡片 + 外部记忆”轻量基底进行二次重构：重写了三路 RRF + FTS5 中文分词 + 日期元数据索引检索底座，改为只追加无损写入，移除了重要度与 V/A 静态评分及时间衰减，并新增事件组门牌渐进展开与解耦式低频主动浮现。
 - **架构思考与社区项目致谢**：
-  - 特别感谢 **游游老师（缎带骑士 `@Suisaeki`）** 在 AI 记忆架构与分层连续性上的思考与启发。
-  - 在设计与取舍过程中，我们认真学习并思考了社区里多位作者优秀的记忆库项目，在此一并致谢（按调研顺序，各家方案各有适用场景，互为启发）：
-    - [amber-heart-memory](https://github.com/lixiaomeng-eng/amber-heart-memory)
-    - [Callback_DLC](https://github.com/KKarsyline/Callback_DLC)
-    - [Resurface](https://github.com/lilysttail/Resurface)
-    - [Serein](https://github.com/Yinglianchun/Serein)
-    - [mote](https://github.com/Gwendolenmave/mote)
+  - 特别感谢 **游游老师（缎带骑士 `@Suisaeki`）** 的 Scarlett 记忆架构带来的思考与启发。
+  - 在设计与取舍过程中，我们认真学习并欣赏了社区里多位老师优秀的记忆库项目，在此一并致谢（各家方案各有适用场景与哲学，详见 [`docs/philosophy.md`](./docs/philosophy.md) 第六章）：
+    - 比比梦老师的 [amber-heart-memory](https://github.com/lixiaomeng-eng/amber-heart-memory)
+    - KK 老师的 [Callback_DLC](https://github.com/KKarsyline/Callback_DLC)
+    - 卡卡老师的 [Resurface](https://github.com/lilysttail/Resurface)
+    - 池又雨老师的 [Serein](https://github.com/Yinglianchun/Serein)
+    - Gwen 的 [mote](https://github.com/Gwendolenmave/mote)
 - **开源协议**：本仓库采用 **MIT License**，完整保留上游 MIT 版权声明，详见 [`LICENSE`](./LICENSE)。
 - 本项目源于个人轻量自部署场景的实践沉淀，不同记忆架构各有适用前提，欢迎按需参考、裁剪与二次改造。
