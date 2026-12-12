@@ -179,7 +179,8 @@ node tests/verify_gateway.js
 
 ## 在线交互式展示页（GitHub Pages）
 
-直接打开 **[https://3265807971-cloud.github.io/verdigris/](https://3265807971-cloud.github.io/verdigris/)**（或本地打开 [`docs/index.html`](./docs/index.html)）即可查看双视角交互式架构图与小白术语词典：
+直接打开 **[https://3265807971-cloud.github.io/verdigris/](https://3265807971-cloud.github.io/verdigris/)**（或本地打开 [`docs/index.html`](./docs/index.html)）即可一站阅读总结全文、交互式架构图与小白术语词典：
+- 直达架构总结全文（默认首页）：https://3265807971-cloud.github.io/verdigris/#essay
 - 直达记忆体系架构（概念层）：https://3265807971-cloud.github.io/verdigris/#memory
 - 直达系统技术架构（工程层）：https://3265807971-cloud.github.io/verdigris/#layers
 - 直达单轮闭环图：https://3265807971-cloud.github.io/verdigris/#flow
