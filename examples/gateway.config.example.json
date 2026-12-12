@@ -1,0 +1,33 @@
+{
+  "port": 3003,
+  "engineBaseUrl": "http://127.0.0.1:8000",
+  "injectEnabled": true,
+  "maxInjectCards": 3,
+  "queryConstruction": {
+    "longMessageThresholdChars": 20,
+    "useLatestOnlyWhenLong": true,
+    "shortMessageConcatTurns": 3
+  },
+  "dedupMode": "context_presence",
+  "noEvidenceFallbackHint": true,
+  "injectFormat": {
+    "includeDate": true,
+    "includeTitleIfPresent": true
+  },
+  "cacheAwarePromptAssembly": {
+    "preserveStaticPrefixByteForByte": true,
+    "injectAfterCacheBreakpoint": true,
+    "ephemeralPerTurn": true
+  },
+  "inlineProtocols": {
+    "writeTag": "[记住]...[/记住]",
+    "expandTag": "[展开:group_id]",
+    "maxWritesPerTurn": 2
+  },
+  "providers": {
+    "example_provider": {
+      "baseUrl": "https://api.example.com/v1",
+      "apiKeyEnv": "UPSTREAM_API_KEY"
+    }
+  }
+}

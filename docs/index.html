@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDIGRIS · 黑白灰法式典雅记忆架构与术语指南</title>
+  <style>
+    :root {
+      --bg: #141416;
+      --surface: rgba(28, 28, 32, 0.84);
+      --surface-hi: rgba(38, 38, 43, 0.90);
+      --surface-sub: rgba(22, 22, 25, 0.78);
+      --border: rgba(196, 194, 189, 0.20);
+      --border-hi: rgba(226, 224, 218, 0.56);
+      --fg: #ECEAE4;
+      --body: #CFCdc7;
+      --muted: #93918C;
+      --orn: #C8C6C0;
+      --orn-soft: rgba(196, 194, 189, 0.34);
+      --pill-bg: rgba(46, 46, 52, 0.85);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+    }
+    body.theme-light {
+      --bg: #F1F0EC;
+      --surface: rgba(251, 250, 248, 0.86);
+      --surface-hi: rgba(236, 235, 230, 0.92);
+      --surface-sub: rgba(244, 243, 239, 0.84);
+      --border: rgba(48, 48, 52, 0.16);
+      --border-hi: rgba(36, 36, 40, 0.52);
+      --fg: #1B1B1E;
+      --body: #3A3A3E;
+      --muted: #706F6B;
+      --orn: #343438;
+      --orn-soft: rgba(54, 54, 58, 0.28);
+      --pill-bg: rgba(232, 231, 226, 0.90);
+      --shadow: 0 10px 30px rgba(24, 24, 28, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 44px;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(160, 160, 160, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--fg);
+      font-family: "Microsoft YaHei Light", "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif-en { font-family: "Bodoni MT Condensed", "Bodoni MT", "Garamond", "Georgia", serif; }
+    .script-en { font-family: "French Script MT", "Vivaldi", "Georgia", serif; font-style: italic; }
+    .serif-cn { font-family: "STSong", "Songti SC", "SimSun", Georgia, serif; }
+
+    /* 法式蕾丝双线外框容器 */
+    .atelier-frame {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      border: 1px solid var(--orn-soft);
+      padding: 10px;
+    }
+    .atelier-inner {
+      border: 1px dotted var(--orn-soft);
+      padding: 28px 22px 34px;
+      position: relative;
+    }
+    @media (min-width: 720px) {
+      .atelier-inner { padding: 38px 40px 44px; }
+    }
+    .corner-svg {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      color: var(--orn);
+      pointer-events: none;
+      opacity: 0.82;
+    }
+    .c-tl { top: 8px; left: 8px; }
+    .c-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .c-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .c-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    .stack > * + * { margin-top: 20px; }
+    .stack-sm > * + * { margin-top: 12px; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .small { font-size: 12.5px; }
+    .muted { color: var(--muted); }
+    .body-txt { color: var(--body); }
+    .hidden { display: none !important; }
+
+    /* 极简中性磨砂玻璃卡片 */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .glass-hi {
+      background: var(--surface-hi);
+      border-color: var(--border-hi);
+    }
+    .glass-sub {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    /* 顶栏法式典雅头 */
+    .hero { text-align: center; padding: 6px 0 18px; position: relative; }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .hero-en {
+      font-size: clamp(42px, 7vw, 68px);
+      letter-spacing: 5px;
+      line-height: 1.05;
+      color: var(--fg);
+      margin: 4px 0 0;
+      font-weight: 400;
+    }
+    .hero-script {
+      font-size: clamp(24px, 3.8vw, 34px);
+      color: var(--orn);
+      margin: 2px 0 8px;
+      line-height: 1.15;
+    }
+    .hero-cn {
+      font-size: clamp(19px, 2.8vw, 26px);
+      font-weight: 400;
+      letter-spacing: 1.2px;
+      margin: 4px 0 6px;
+    }
+    .hero-sub { font-size: 13px; color: var(--muted); max-width: 720px; margin: 0 auto; }
+
+    .star-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 6px;
+      color: var(--orn);
+    }
+    .star-divider::before, .star-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* 控制栏与导航 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--muted);
+      padding: 7px 15px;
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    button:hover { color: var(--fg); border-color: var(--border-hi); }
+    button.active {
+      background: var(--surface-hi);
+      color: var(--fg);
+      border-color: var(--border-hi);
+      font-weight: 500;
+    }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      gap: 3px;
+    }
+    .seg button { border: none; background: transparent; padding: 5px 12px; font-size: 12px; }
+    .seg button.active { background: var(--surface-hi); color: var(--fg); border: 1px solid var(--border-hi); }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--body);
+      letter-spacing: 0.4px;
+    }
+    .badge-hi { border-color: var(--border-hi); color: var(--fg); }
+
+    .grid-main { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .l2-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    }
+    @media (min-width: 980px) {
+      .grid-main { grid-template-columns: 2fr 1fr; }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .sticky { position: sticky; top: 18px; }
+    }
+
+    h2 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: 0.5px; }
+    h3 { margin: 0; font-size: 15.5px; font-weight: 500; }
+    p { margin: 0; }
+
+    .node { cursor: pointer; transition: border-color 0.18s ease, transform 0.15s ease; }
+    .node:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .node.active { border-color: var(--border-hi); background: var(--surface-hi); }
+
+    .arrow-row { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: 0.3px; padding: 2px 0; }
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li { position: relative; padding-left: 16px; margin-bottom: 7px; font-size: 13px; color: var(--body); }
+    ul.clean li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-size: 10px; color: var(--orn); }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--fg);
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--border-hi); }
+
+    /* SVG 闭环图：全黑白灰银线 */
+    .svg-wrap { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+    svg.diagram { width: 100%; min-width: 780px; height: auto; display: block; }
+    .svg-panel { fill: var(--surface); stroke: var(--border); }
+    .svg-panel-hi { fill: var(--surface-hi); stroke: var(--border-hi); }
+    .svg-box { fill: var(--surface-sub); stroke: var(--border); }
+    .svg-main { fill: var(--fg); }
+    .svg-body { fill: var(--body); }
+    .svg-muted { fill: var(--muted); }
+    .svg-orn { stroke: var(--orn); }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="atelier-frame">
+    <div class="atelier-inner stack">
+      <!-- 四角法式银丝卷草 SVG -->
+      <svg class="corner-svg c-tl" viewBox="0 0 60 60" fill="none"><path d="M2 2 C22 2 38 7 52 14 M2 2 C2 22 7 38 14 52 M10 10 C28 8 34 22 22 26 M10 10 C8 28 22 34 26 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 6 L13.4 10.6 L18 12 L13.4 13.4 L12 18 L10.6 13.4 L6 12 L10.6 10.6 Z" fill="currentColor"/></svg>
+      <svg class="corner-svg c-tr" viewBox="0 0 60 60" fill="none"><path d="M2 2 C22 2 38 7 52 14 M2 2 C2 22 7 38 14 52 M10 10 C28 8 34 22 22 26 M10 10 C8 28 22 34 26 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 6 L13.4 10.6 L18 12 L13.4 13.4 L12 18 L10.6 13.4 L6 12 L10.6 10.6 Z" fill="currentColor"/></svg>
+      <svg class="corner-svg c-bl" viewBox="0 0 60 60" fill="none"><path d="M2 2 C22 2 38 7 52 14 M2 2 C2 22 7 38 14 52 M10 10 C28 8 34 22 22 26 M10 10 C8 28 22 34 26 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 6 L13.4 10.6 L18 12 L13.4 13.4 L12 18 L10.6 13.4 L6 12 L10.6 10.6 Z" fill="currentColor"/></svg>
+      <svg class="corner-svg c-br" viewBox="0 0 60 60" fill="none"><path d="M2 2 C22 2 38 7 52 14 M2 2 C2 22 7 38 14 52 M10 10 C28 8 34 22 22 26 M10 10 C8 28 22 34 26 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 6 L13.4 10.6 L18 12 L13.4 13.4 L12 18 L10.6 13.4 L6 12 L10.6 10.6 Z" fill="currentColor"/></svg>
+
+      <!-- 顶栏法式典雅封面头 -->
+      <header class="hero">
+        <div class="hero-meta serif-en">
+          <span id="archive-code">ARCHIVE · 01 / VERDIGRIS</span>
+          <span>BLACK &amp; SILVER EDITION</span>
+        </div>
+        <h1 class="hero-en serif-en" id="hero-en">VERDIGRIS</h1>
+        <div class="hero-script script-en" id="hero-script">Memory Architecture &amp; Lexicon</div>
+        <div class="hero-cn serif-cn">轻量化外置长期记忆架构与入门术语指南</div>
+        <p class="hero-sub">基于 Ombre-Brain (MIT) 二次重构 · 2 核 4G 零本地模型 · 后台仅 2 个轻量外部 API · 黑白灰典雅双色版</p>
+        <div class="star-divider">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z"/></svg>
+        </div>
+      </header>
+
+      <!-- 导航与双语 / 黑白主题控制条 -->
+      <div class="toolbar">
+        <div class="tabs">
+          <button id="tab-memory" onclick="setTab('memory')">一、记忆体系（概念）</button>
+          <button id="tab-layers" onclick="setTab('layers')">二、系统架构（工程）</button>
+          <button id="tab-flow" onclick="setTab('flow')">三、对话闭环</button>
+          <button id="tab-decisions" onclick="setTab('decisions')">四、设计取舍（8 项）</button>
+          <button id="tab-glossary" onclick="setTab('glossary')">五、小白术语词典</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="seg" id="lang-switch-box">
+            <button id="btn-plain" onclick="setMode('plain')">大白话</button>
+            <button id="btn-tech" onclick="setMode('tech')">专业术语</button>
+          </div>
+          <div class="seg">
+            <button id="btn-dark" onclick="setTheme('dark', true)">暗炭银雕</button>
+            <button id="btn-light" onclick="setTheme('light', true)">象牙浅灰</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 视图一：记忆体系架构（概念层） ==================== -->
+      <section id="view-memory" class="stack">
+        <div class="glass stack-sm">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div style="max-width:740px;">
+              <div class="flex flex-wrap gap-2" style="margin-bottom:6px;">
+                <span class="badge badge-hi">CONCEPT · 记忆由什么构成</span>
+                <span class="badge">单主窗口滑窗制 · 最近 50～70 条</span>
+              </div>
+              <h2 class="serif-cn" data-plain="把「生活空间」「记忆本身」「幕后运转设施」分开看" data-tech="四层记忆体系模型与三种连续性（Four-Tier Memory Model）"></h2>
+              <p class="small muted" style="margin-top:4px;" data-plain="客户端是日常生活的空间，底层大模型随时可换；真正支撑长期相处的，是共享同一份的四层记忆，而网关与引擎则是幕后协调运作的基础设施。" data-tech="解耦交互载体、可替换推理内核、四层记忆本体与后台编排基础设施。"></p>
+            </div>
+            <button class="active" onclick="setTab('layers')">查看工程实现 →</button>
+          </div>
+
+          <div class="glass-sub stack-sm" style="border-style:dashed;padding:18px;">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <div class="serif-cn" style="font-size:16px;" data-plain="客户端 · 日常对话与生活的空间（单主窗口）" data-tech="客户端承载空间（跨模型共享全部记忆）"></div>
+                <div class="small muted" data-plain="共享同一份长记忆、50～70 条滑动上下文、铜绿情景库与原始档案" data-tech="共享核心记忆、工作记忆滑窗、情景记忆库与原始归档"></div>
+              </div>
+              <span class="badge badge-hi" data-plain="底层主模型：随时可替换" data-tech="Upstream LLM：无状态可替换"></span>
+            </div>
+
+            <div class="grid-3">
+              <div class="glass stack-sm" style="padding:16px;">
+                <div class="flex justify-between items-center"><span class="badge">LAYER 01</span><span class="small muted">人格连续性</span></div>
+                <h3 class="serif-cn" data-plain="核心记忆 · 长记忆" data-tech="核心记忆（Persistent Core）"></h3>
+                <p class="small body-txt" data-plain="存基本人格、关系认知与长期共识。常驻稳定、持续精简，回答「我是谁，我们是谁」。" data-tech="常驻静态前缀，承载身份设定与当前有效共识。"></p>
+              </div>
+              <div class="glass stack-sm" style="padding:16px;">
+                <div class="flex justify-between items-center"><span class="badge">LAYER 02</span><span class="small muted">当下连续性</span></div>
+                <h3 class="serif-cn" data-plain="工作记忆 · 滑动上下文" data-tech="工作记忆（50～70 条滑窗）"></h3>
+                <p class="small body-txt" data-plain="单主窗口最近 50～70 条原话。承接正在发生的对话、语气与流动情绪，回答「正在经历什么」。" data-tech="连续、动态、有限的近期原文窗口，支撑日常连贯感。"></p>
+              </div>
+              <div class="glass glass-hi stack-sm" style="padding:16px;">
+                <div class="flex justify-between items-center"><span class="badge badge-hi">✦ LAYER 03</span><span class="small">共同经历连续性</span></div>
+                <h3 class="serif-cn" data-plain="情景记忆 · Verdigris 铜绿" data-tech="情景记忆（Verdigris 铜绿）"></h3>
+                <p class="small body-txt" data-plain="保存前置筛选、亲笔写下的往事。需要时精准想起，平时低频自然浮现，回答「曾经经历过什么」。" data-tech="纯文本情景回忆库，支持混合检索、门牌展开与独立浮现。"></p>
+              </div>
+            </div>
+
+            <div class="glass flex flex-wrap justify-between items-center gap-3" style="padding:14px 16px;border-style:dashed;">
+              <div style="max-width:740px;">
+                <div class="flex flex-wrap items-center gap-2" style="margin-bottom:4px;">
+                  <span class="badge">LAYER 04 · 外部支持</span>
+                  <strong class="serif-cn" data-plain="外部原始档案室（完整聊天记录）" data-tech="外部原始归档（Immutable Raw Archive）"></strong>
+                </div>
+                <p class="small muted" data-plain="一字不改保存全部历史原话，由用户保管。不强迫前几层吞下流水账，核对细节时由人工回溯。" data-tech="作为最终事实真源（Ground Truth）提供历史可追溯性。"></p>
+              </div>
+              <span class="badge">保留历史可追溯性</span>
+            </div>
+
+            <div class="glass-sub small flex flex-wrap justify-between gap-2">
+              <span class="serif-cn">✦ 幕后运转基础设施：记忆网关（:3003）+ 铜绿引擎（:8000）</span>
+              <span class="muted">负责写入、检索、去重与缓存拼装</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass stack-sm">
+            <h3 class="serif-cn">✦ 四层记忆冲突时，听谁的？（优先级规则）</h3>
+            <div class="glass-sub small" style="text-align:center;border-color:var(--border-hi);color:var(--fg);">
+              当下表达（工作记忆） &gt; 长期共识（核心记忆） &gt; 过往片段（铜绿）
+            </div>
+            <p class="small body-txt">旧卡只用于理解过去，绝不能凭旧卡覆盖已更新的共识；核对「当时究竟说了啥」时，永远以第四层外部原始档案室的原文为准，查不到就坦诚翻不到，不编造。</p>
+          </div>
+          <div class="glass stack-sm">
+            <h3 class="serif-cn">✦ 工作记忆 × 铜绿的交界咬合</h3>
+            <ul class="clean">
+              <li><strong>三层解耦</strong>：核心记忆守住人格、工作记忆托住当下、档案室兜底原话，铜绿只需专注在合适时想起往事。</li>
+              <li><strong>长短句分层检索</strong>：短句指代借第二层前文补全语境；≥20 字长句独立查第三层，不被闲聊带偏。</li>
+              <li><strong>上下文真在去重</strong>：查正文真在近期消息里才跳过，已被阅后即焚撤走则放行重推。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图二：系统技术架构（工程层） ==================== -->
+      <section id="view-layers" class="hidden grid-main">
+        <div class="stack-sm">
+          <div class="glass small muted flex flex-wrap justify-between gap-2" style="padding:12px 16px;">
+            <span>点击下方任意层级卡片，右侧查看详细职责与场景取舍</span>
+            <span>网关 0 模型 · 引擎仅 deepseek-chat + bge-m3</span>
+          </div>
+
+          <div onclick="selectNode('l1')" data-node="l1" class="glass node stack-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="flex items-center gap-2"><span class="badge badge-hi">L1</span><h2 class="serif-cn" data-plain="聊天客户端（任意 OpenAI 兼容前端）" data-tech="客户端交互与本地状态层（Client Layer）"></h2></div>
+              <span class="badge">独立前端 · 不绑定后端</span>
+            </div>
+            <div class="grid-3 small">
+              <div class="glass-sub"><strong data-plain="随身记事本" data-tech="常驻核心记忆"></strong><div class="muted" data-plain="长记忆每轮随身带" data-tech="拼入静态系统前缀"></div></div>
+              <div class="glass-sub"><strong data-plain="完整档案室" data-tech="原始证据归档"></strong><div class="muted" data-plain="原文一字不改" data-tech="本地独立表不丢原文"></div></div>
+              <div class="glass-sub"><strong data-plain="协议渲染与开关" data-tech="内联协议 UI"></strong><div class="muted" data-plain="[记住]画卡 / [展开]隐藏" data-tech="渲染回执 · 浮现开关"></div></div>
+            </div>
+          </div>
+
+          <div class="arrow-row">↓ <span data-plain="发送本轮话语 + 近期滑窗 / 返回流式回复" data-tech="OpenAI 兼容请求 / SSE 实时透传"></span></div>
+
+          <div class="l2-row">
+            <div onclick="selectNode('l2')" data-node="l2" class="glass node stack-sm">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <div class="flex items-center gap-2"><span class="badge badge-hi">L2</span><h2 class="serif-cn" data-plain="传话管家（记忆网关 :3003）" data-tech="LLM 接入网关与编排层（:3003）"></h2></div>
+                <span class="badge">Node.js · 0 模型</span>
+              </div>
+              <div class="grid-2 small">
+                <div class="glass-sub"><strong data-plain="缓存线后带标题塞卡" data-tech="缓存友好注入"></strong><div class="muted" data-plain="日期+《标题》+正文，下轮撤掉" data-tech="Prefix-Preserving + Ephemeral"></div></div>
+                <div class="glass-sub"><strong data-plain="长短句防偏 + 真在去重" data-tech="查询防偏 + 真在去重"></strong><div class="muted" data-plain="≥20字独立搜 · 真在眼前才跳" data-tech="Length-Aware + Presence Dedup"></div></div>
+                <div class="glass-sub"><strong data-plain="多供应商路由转发" data-tech="多供应商路由"></strong><div class="muted" data-plain="SSE 原样透传与断流续写" data-tech="Provider Routing · SSE"></div></div>
+                <div class="glass-sub"><strong data-plain="流尾截获暗语" data-tech="流尾协议截获"></strong><div class="muted" data-plain="识别 [记住] 写卡与 [展开] 翻卷" data-tech="Stream-Tail Interception"></div></div>
+              </div>
+            </div>
+
+            <div onclick="selectNode('llm')" data-node="llm" class="glass node stack-sm" style="border-style:dashed;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="stack-sm">
+                <div class="flex justify-between items-center"><span class="badge badge-hi">主对话模型</span><span class="small muted">可随时替换</span></div>
+                <h3 class="serif-cn" data-plain="主对话大脑（外部 LLM）" data-tech="上游主推理模型"></h3>
+                <p class="small muted" data-plain="Claude / GPT / Gemini / DeepSeek 随时切换，记忆独立保留在自己服务器。" data-tech="模型无关解耦设计：推理侧与存储侧完全分离。"></p>
+              </div>
+              <div class="glass-sub small muted" data-plain="写卡/展开靠纯文本暗语，零额外工具轮次" data-tech="Inline [记住] / [展开]，免 tool_use 往返"></div>
+            </div>
+          </div>
+
+          <div class="arrow-row">↓ <span data-plain="要卡（/inject） · 存新卡（/api/hold） · 改卡（/api/trace）" data-tech="内部 HTTP RPC：/inject · /api/hold · /api/trace"></span></div>
+
+          <div onclick="selectNode('l3')" data-node="l3" class="glass node stack-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="flex items-center gap-2"><span class="badge badge-hi">✦ L3</span><h2 class="serif-cn" data-plain="挑卡大脑（铜绿引擎 :8000）" data-tech="混合检索与调度引擎（:8000）"></h2></div>
+              <div class="flex flex-wrap gap-2"><span class="badge">deepseek-chat（门卫）</span><span class="badge">bge-m3（向量）</span></div>
+            </div>
+            <div class="grid-4 small">
+              <div class="glass-sub"><strong>1. 两级入口闸</strong><div class="muted">短句跳过 + 回忆词强查 + DeepSeek</div></div>
+              <div class="glass-sub"><strong>2. 三路 RRF + 日期</strong><div class="muted">字面/向量/FTS5 · 0.60 门槛 + 日期豁免</div></div>
+              <div class="glass-sub"><strong>3. 门牌与展开</strong><div class="muted">≤300 字门牌 + 1 代表卡 → 下轮补 ≤3 张</div></div>
+              <div class="glass-sub"><strong>4. 独立主动浮现</strong><div class="muted">≥48h 冷却 + 冷门轻加权 + 可忽略提示</div></div>
+            </div>
+          </div>
+
+          <div class="arrow-row">↓ <span data-plain="只追加不改写原文 · 派生索引随时重建" data-tech="Append-Only 原文真源 · 派生索引全量可重建"></span></div>
+
+          <div onclick="selectNode('l4')" data-node="l4" class="glass node stack-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="flex items-center gap-2"><span class="badge badge-hi">L4</span><h2 class="serif-cn" data-plain="记忆柜子（纯文本真源 + 可重建索引）" data-tech="纯文本真源与派生索引存储层"></h2></div>
+              <span class="badge">易读 · 易备份 · 易迁移</span>
+            </div>
+            <div class="grid-2 small">
+              <div class="glass-sub" style="border-color:var(--border-hi);"><strong>权威原文真源（永不自动改）</strong><div class="muted">Markdown 原文卡（去评分 Schema）+ 人工事件组配置</div></div>
+              <div class="glass-sub" style="border-style:dashed;"><strong>派生导航层（随时可重建）</strong><div class="muted">日期索引 (6h Cron) · FTS5 · 向量缓存 · 冷却锁 · 评测集</div></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="glass sticky stack-sm">
+          <div class="flex justify-between items-center" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <div><div class="small muted">选中层级说明</div><h3 id="detail-title" class="serif-cn" style="margin-top:2px;"></h3></div>
+            <span id="detail-badge" class="badge badge-hi"></span>
+          </div>
+          <p id="detail-summary" class="small body-txt"></p>
+          <div>
+            <div class="small" style="font-weight:500;margin-bottom:8px;">关键设计点</div>
+            <ul id="detail-points" class="clean"></ul>
+          </div>
+          <div class="glass-sub" style="border-color:var(--border-hi);">
+            <div class="small" style="font-weight:500;margin-bottom:4px;">✦ 为什么这样设计（场景取舍）</div>
+            <p id="detail-why" class="small body-txt"></p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ==================== 视图三：对话闭环图 ==================== -->
+      <section id="view-flow" class="hidden">
+        <div class="glass stack-sm">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h2 class="serif-cn" data-plain="发出一条消息后，记忆是怎么流转闭环的？" data-tech="单轮端到端请求生命周期（End-to-End Turn Lifecycle）"></h2>
+              <p class="small muted" style="margin-top:4px;" data-plain="两条通道完全解耦：上面正经查旧事，下面低频主动想起，最后在缓存断点后汇合。" data-tech="召回通道与浮现通道解耦，经真在去重与缓存友好拼装后送入主模型，流尾协议闭环。"></p>
+            </div>
+            <span class="badge badge-hi">允许 0 召回 · 阅后即焚 · 保前缀缓存</span>
+          </div>
+
+          <div class="svg-wrap">
+            <svg class="diagram" viewBox="0 0 1040 556" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow-mono" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <g style="color: var(--orn);">
+                <rect x="10" y="12" width="160" height="492" rx="14" fill="currentColor" opacity="0.03" stroke="currentColor" stroke-opacity="0.16" />
+                <text x="90" y="34" text-anchor="middle" font-size="12" class="svg-muted" data-svg-plain="① 入口与门卫" data-svg-tech="① Ingress & Gate"></text>
+                <rect x="184" y="12" width="380" height="492" rx="14" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-opacity="0.24" />
+                <text x="374" y="34" text-anchor="middle" font-size="12" class="svg-main" data-svg-plain="② 挑卡大脑（双通道并行）" data-svg-tech="② Verdigris Engine"></text>
+                <rect x="578" y="12" width="236" height="492" rx="14" fill="currentColor" opacity="0.03" stroke="currentColor" stroke-opacity="0.16" />
+                <text x="696" y="34" text-anchor="middle" font-size="12" class="svg-muted" data-svg-plain="③ 网关拼装与转发" data-svg-tech="③ Gateway Assembly"></text>
+                <rect x="828" y="12" width="202" height="492" rx="14" fill="currentColor" opacity="0.03" stroke="currentColor" stroke-opacity="0.22" />
+                <text x="929" y="34" text-anchor="middle" font-size="12" class="svg-main" data-svg-plain="④ 回复与流尾闭环" data-svg-tech="④ Reply & Loop Close"></text>
+
+                <rect x="24" y="64" width="132" height="68" rx="12" class="svg-panel" stroke-width="1.2"/>
+                <text x="90" y="88" text-anchor="middle" font-size="13" font-weight="600" class="svg-main" data-svg-plain="用户发一句话" data-svg-tech="User Turn"></text>
+                <text x="90" y="106" text-anchor="middle" font-size="11.5" class="svg-muted">≥20字独立防偏</text>
+                <text x="90" y="122" text-anchor="middle" font-size="11.5" class="svg-muted">短句才拼前文</text>
+
+                <rect x="24" y="164" width="132" height="118" rx="12" class="svg-panel-hi" stroke-width="1.3"/>
+                <text x="90" y="188" text-anchor="middle" font-size="13" font-weight="600" class="svg-main" data-svg-plain="两级门卫入口闸" data-svg-tech="Two-Stage Gate"></text>
+                <text x="90" y="210" text-anchor="middle" font-size="11.5" class="svg-muted">≤12字寒暄跳过</text>
+                <text x="90" y="229" text-anchor="middle" font-size="11.5" class="svg-muted">回忆词本地强查</text>
+                <text x="90" y="249" text-anchor="middle" font-size="12" font-weight="600" class="svg-main">deepseek-chat</text>
+                <text x="90" y="268" text-anchor="middle" font-size="11.5" class="svg-muted">temp=0 · 1.8s兜底</text>
+
+                <rect x="200" y="60" width="348" height="222" rx="14" class="svg-panel-hi" stroke-width="1.4"/>
+                <text x="216" y="84" font-size="13" font-weight="600" class="svg-main" data-svg-plain="✦ 通道 A · 正经查旧事（普通召回）" data-svg-tech="✦ Lane A · Hybrid Retrieval"></text>
+                <rect x="216" y="98" width="96" height="44" rx="8" class="svg-box" stroke-width="1"/>
+                <text x="264" y="117" text-anchor="middle" font-size="12" class="svg-main">字面 Topic</text>
+                <text x="264" y="134" text-anchor="middle" font-size="11.5" class="svg-muted">点名 +0.4</text>
+                <rect x="326" y="98" width="96" height="44" rx="8" class="svg-box" stroke-width="1.2"/>
+                <text x="374" y="117" text-anchor="middle" font-size="12" class="svg-main">语义向量</text>
+                <text x="374" y="134" text-anchor="middle" font-size="11.5" class="svg-main">bge-m3</text>
+                <rect x="436" y="98" width="96" height="44" rx="8" class="svg-box" stroke-width="1"/>
+                <text x="484" y="117" text-anchor="middle" font-size="12" class="svg-main">FTS5 全文</text>
+                <text x="484" y="134" text-anchor="middle" font-size="11.5" class="svg-muted">jieba 分词</text>
+
+                <rect x="216" y="160" width="316" height="48" rx="8" class="svg-box" stroke-width="1"/>
+                <text x="374" y="180" text-anchor="middle" font-size="12" class="svg-main" data-svg-plain="三路 RRF 合榜 · 门槛 0.60 · 最多 3 张（允许 0 张）" data-svg-tech="RRF · Floor 0.60 · Top-3 (Zero-Recall OK)"></text>
+                <text x="374" y="198" text-anchor="middle" font-size="11.5" class="svg-muted" data-svg-plain="日期命中 +0.12 免门槛 · 低落/吵架自动挡甜卡" data-svg-tech="Temporal +0.12 Bypass · Mood Filter"></text>
+
+                <rect x="216" y="220" width="316" height="48" rx="8" class="svg-box" stroke-width="1" stroke-dasharray="4 3"/>
+                <text x="374" y="240" text-anchor="middle" font-size="12" class="svg-main" data-svg-plain="命中事件组 → ≤300 字门牌 + 1 代表卡" data-svg-tech="Event Group → Signpost + Anchor"></text>
+                <text x="374" y="258" text-anchor="middle" font-size="11.5" class="svg-muted" data-svg-plain="上轮收到 [展开:组名] → 补未读卡 ≤3 张" data-svg-tech="If [展开] queued → Expand ≤3 Cards"></text>
+
+                <rect x="200" y="316" width="348" height="168" rx="14" class="svg-panel" stroke-width="1.3" stroke-dasharray="6 4"/>
+                <text x="216" y="342" font-size="13" font-weight="600" class="svg-main" data-svg-plain="✦ 通道 B · 低频自发想起（主动浮现）" data-svg-tech="✦ Lane B · Spontaneous Resurface"></text>
+                <text x="216" y="366" font-size="11.5" class="svg-muted">• 条件：心情 normal · 非查日期 · 冷却 ≥48h · 50%</text>
+                <text x="216" y="388" font-size="11.5" class="svg-muted">• 选材：仅限开启浮现开关 · 排近 20 张 · 冷门轻加权</text>
+                <text x="216" y="410" font-size="11.5" class="svg-muted">• 预算：独立最多 1 张（不占正常 3 张名额）</text>
+                <text x="216" y="434" font-size="12" class="svg-main">• 轻提示：“忽然想起，合适就提，不合适放着”</text>
+                <text x="216" y="458" font-size="11.5" class="svg-muted">• 允许模型自然忽略，不做“是否复述”回执追踪</text>
+
+                <rect x="594" y="72" width="204" height="82" rx="12" class="svg-panel" stroke-width="1.2"/>
+                <text x="696" y="98" text-anchor="middle" font-size="13" font-weight="600" class="svg-main" data-svg-plain="上下文真在去重" data-svg-tech="Context-Presence Dedup"></text>
+                <text x="696" y="120" text-anchor="middle" font-size="11.5" class="svg-muted">查正文真在近期消息才跳过</text>
+                <text x="696" y="138" text-anchor="middle" font-size="11.5" class="svg-muted">不在则重推 · 没出处不乱猜</text>
+
+                <rect x="594" y="182" width="204" height="220" rx="12" class="svg-panel-hi" stroke-width="1.4"/>
+                <text x="696" y="206" text-anchor="middle" font-size="13" font-weight="600" class="svg-main" data-svg-plain="缓存友好信封拼装" data-svg-tech="Cache-Aware Prompt"></text>
+                <rect x="610" y="220" width="172" height="58" rx="8" class="svg-box" stroke-width="1"/>
+                <text x="696" y="244" text-anchor="middle" font-size="12" class="svg-main">静态前缀（逐字节不变）</text>
+                <text x="696" y="264" text-anchor="middle" font-size="11.5" class="svg-muted">固定人设 + 常驻长记忆</text>
+                <line x1="604" y1="292" x2="788" y2="292" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="696" y="309" text-anchor="middle" font-size="11.5" class="svg-main">--- 前缀缓存断点 ---</text>
+                <rect x="610" y="320" width="172" height="68" rx="8" class="svg-panel" stroke-width="1"/>
+                <text x="696" y="344" text-anchor="middle" font-size="12" class="svg-main">动态临时段（阅后即焚）</text>
+                <text x="696" y="364" text-anchor="middle" font-size="11.5" class="svg-muted">日期+《标题》+正文 / 门牌</text>
+                <text x="696" y="381" text-anchor="middle" font-size="11.5" class="svg-muted">不写入永久聊天历史</text>
+
+                <rect x="844" y="130" width="170" height="86" rx="12" class="svg-panel-hi" stroke-width="1.3"/>
+                <text x="929" y="158" text-anchor="middle" font-size="13" font-weight="600" class="svg-main" data-svg-plain="主对话模型回复" data-svg-tech="Main LLM Streaming"></text>
+                <text x="929" y="180" text-anchor="middle" font-size="11.5" class="svg-muted">SSE 实时透传给前端</text>
+                <text x="929" y="198" text-anchor="middle" font-size="11.5" class="svg-muted">支持断流续写</text>
+
+                <rect x="844" y="256" width="170" height="148" rx="12" class="svg-panel-hi" stroke-width="1.3"/>
+                <text x="929" y="282" text-anchor="middle" font-size="13" font-weight="600" class="svg-main" data-svg-plain="流尾暗语截获闭环" data-svg-tech="Stream-Tail Protocol"></text>
+                <text x="929" y="308" text-anchor="middle" font-size="12" class="svg-main">[记住]内容[/记住]</text>
+                <text x="929" y="326" text-anchor="middle" font-size="11.5" class="svg-muted">→ /api/hold 无损新建</text>
+                <text x="929" y="344" text-anchor="middle" font-size="11.5" class="svg-muted">永不自动合并改写</text>
+                <text x="929" y="370" text-anchor="middle" font-size="12" class="svg-main">[展开:组名]</text>
+                <text x="929" y="388" text-anchor="middle" font-size="11.5" class="svg-muted">前端隐藏 · 下轮补3张</text>
+
+                <path d="M90 132 V160" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+                <path d="M156 196 H196" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+                <path d="M90 282 V395 H196" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-mono)"/>
+                <path d="M548 160 H590" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+                <path d="M548 395 H566 V130 H590" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-mono)"/>
+                <path d="M696 154 V178" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+                <path d="M798 286 H820 V172 H840" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+                <path d="M929 216 V252" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+                <path d="M929 404 V524 H374 V488" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow-mono)"/>
+                <text x="652" y="544" text-anchor="middle" font-size="12" class="svg-muted" data-svg-plain="写卡直落盘 + 后台重算向量 · 展开指令进入下一轮补卡" data-svg-tech="Persist to Markdown + Async Embed · Queue Next-Turn Expansion"></text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图四：设计取舍录 ==================== -->
+      <section id="view-decisions" class="hidden stack">
+        <div class="glass stack-sm">
+          <div>
+            <h2 class="serif-cn">为什么这样取舍？（7 项减法 + 1 组实测防坑）</h2>
+            <p class="small muted" style="margin-top:4px;">不同记忆方案服务于不同前提，并无高下之分。以下记录 Verdigris 在「前置人工筛选 + 2 核 4G 自部署」约束下的真实取舍与排坑经验。</p>
+          </div>
+          <div id="decisions-list" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图五：小白术语词典（自动切换浅灰黑白呼应） ==================== -->
+      <section id="view-glossary" class="hidden stack">
+        <div class="glass stack-sm">
+          <div class="flex flex-wrap justify-between items-end gap-3">
+            <div style="max-width:660px;">
+              <div class="flex flex-wrap gap-2" style="margin-bottom:6px;">
+                <span class="badge badge-hi">LEXICON · 黑白呼应科普区</span>
+                <span id="glossary-count" class="badge">共 50 个常见词</span>
+              </div>
+              <h2 class="serif-cn">AI 记忆库常见术语大白话对照表</h2>
+              <p class="small muted" style="margin-top:4px;">进入词典自动切换为「象牙雾浅灰」辞典模式（也可在右上角自由切回暗炭银雕），遇到不懂的英文与缩写随时搜索对照。</p>
+            </div>
+            <div style="width:100%;max-width:300px;">
+              <input id="search-input" type="text" placeholder="搜英文、缩写或中文（如 RRF / 网关）" />
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-between items-center gap-3" style="padding-top:12px;border-top:1px solid var(--border);">
+            <div id="cat-bar" class="tabs"></div>
+            <label class="small muted flex items-center gap-2" style="cursor:pointer;">
+              <input id="only-used" type="checkbox" />
+              <span>只看 Verdigris 示例采用项</span>
+            </label>
+          </div>
+        </div>
+        <div id="cards-grid" class="grid-2"></div>
+        <div id="empty-state" class="glass hidden small muted" style="text-align:center;padding:32px;">没找到匹配的词条，试试换个关键词或清空搜索框。</div>
+      </section>
+
+      <footer class="footer">
+        <span class="serif-en">VERDIGRIS · MODEL-AGNOSTIC EXTERNAL MEMORY ARCHIVE</span>
+        <span>黑白灰法式典雅版 · 零外部依赖 · 可直接托管 GitHub Pages</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const NODE_DETAILS = {
+      l1: { badge: 'L1 客户端层', plainTitle: '聊天客户端（任意 OpenAI 兼容前端）', techTitle: '客户端交互与本地状态层（Client Layer）', plainSummary: '日常聊天的地方。保管“随身记事本（长记忆）”和“完整档案室”，并把协议暗语渲染成自然舒服的界面。', techSummary: '与后端完全解耦。维护常驻核心记忆与不可变对话归档，屏蔽内联协议语法，并提供卡片与浮现开关管理。', points: ['常驻核心记忆存在本地，每轮稳定发送，不依赖检索即可维持人格连续。', '档案室独立存盘，删除聊天窗口不丢失历史原文。', '自动将 [记住] 渲染为回执卡片，并将 [展开:组名] 在界面隐藏。', '通过 allow_resurface 布尔开关区分“可查”与“可偶然想起”。'], why: '把“维持人格”和“留存原话”拆在客户端本地，后端记忆库就只需专注于“在合适的时候想起经历”，职责边界清晰。' },
+      l2: { badge: 'L2 网关层 · 0 模型', plainTitle: '传话管家（记忆网关 :3003）', techTitle: 'LLM 接入网关与上下文编排层（API Gateway）', plainSummary: '挡在客户端和外部大模型之间的中转大门。本身不调 AI 模型，负责长短句防偏检索、上下文真在去重、缓存断点后带标题塞卡、SSE 透传与流尾截获暗语。', techSummary: 'Node.js 轻量化网关（0 模型）。承担多供应商路由、长度感知查询构建、上下文真在去重、缓存友好非持久化注入（日期+《标题》+正文）、SSE 透传与流尾拦截。', points: ['长短句查询构建：≥20 字长句独立检索防前文带偏；短句或指代才拼前几轮消息。', '上下文真在去重：检查卡正文是否真实存在于近期消息中——在则跳过、不在则放行重推，未命中时提示“翻不到出处”防自我否定。', '缓存断点后临时注入：静态前缀逐字节不变，动态卡规范带「日期 + 《标题》（有才印）+ 正文」，下轮自动撤掉。', 'SSE 原样透传与断流续写；流尾截获 [记住] 写卡与 [展开:组名] 入队下轮补卡。'], why: '将静态前缀与动态记忆严格分开以保前缀缓存，同时通过“长句独立搜 + 真在去重 + 保留标题”彻底修掉阅后即焚模式下的追问断链坑。' },
+      llm: { badge: '主模型 · 可替换', plainTitle: '主对话大脑（外部主 LLM）', techTitle: '模型无关的上游主推理层（Upstream LLM）', plainSummary: 'Claude、GPT、Gemini 或 DeepSeek 都可以随时切换，记忆独立保存在自己服务器里。', techSummary: '推理与存储解耦。主模型消费网关组装的上下文，并通过轻量内联文本标签表达写入与展开意图。', points: ['记忆外置保存，不绑定单一平台私有记忆功能。', '主动浮现附带非强制轻提示，由主模型自主决定提及或忽略。', '内联文本协议不挑工具调用稳定度，跨模型迁移成本极低。'], why: '模型会不断迭代，但长期记忆始终归自己所有；文本暗语让几乎所有主流模型开箱即用。' },
+      l3: { badge: 'L3 调度引擎 · 2 轻模型', plainTitle: '挑卡大脑（铜绿引擎 :8000）', techTitle: '混合检索与记忆调度引擎（Verdigris Engine）', plainSummary: '负责门卫判别、三路混合找卡、日期加权、门牌展开与独立低频浮现。主体为确定性规则，仅调 2 个轻量外部 API。', techSummary: 'Python 检索调度服务，集成两级入口闸、三路 RRF、时间规则重排、情境过滤、渐进式披露与解耦式自发浮现。', points: ['两级入口闸：≤12 字跳过 + 回忆词本地强查 + deepseek-chat (temp=0, 1.8s 降级)。', '三路检索：字面 Topic + bge-m3 向量 + SQLite FTS5，RRF 融合，0.60 门槛，允许 0 召回。', '规则重排：日期命中 +0.12 且免门槛，低落/吵架屏蔽甜类功能标签。', '独立浮现：满 48h + normal 心情 + 50% 概率 + 冷门老卡轻加权，并发加锁防重。'], why: '在已筛选且强依赖日期线索的个人库中，规则重排配合日期豁免兼顾速度、可解释性与时间精度，2 核 4G 服务器即可流畅运行。' },
+      l4: { badge: 'L4 存储真源层', plainTitle: '记忆柜子（纯文本卡片 + 可重建目录）', techTitle: '纯文本真源与派生索引存储层（Storage Layer）', plainSummary: '底层存纯 Markdown 原文卡和人工事件组配置；日期索引、关键词表、向量缓存全为派生层，坏了随时重建。', techSummary: '遵循“纯文本即真源、索引即派生”原则。移除静态评分与衰减字段，采用自由词与少数功能标签混合体系。', points: ['Markdown + YAML Frontmatter，/api/hold 只追加不合并，保留稳定序号锚点。', '事件组以人工策展为主，未来可扩展为“系统提议草稿 + 人工确认（HITL）”。', '派生索引：日期索引 (Cron 6h)、FTS5 全文库、向量缓存、原子冷却锁。', '配套干净固定评测集（含负样本），量化每次调参的命中与误召回趋势。'], why: '纯文本直接可读、易备份迁移，不绑定专有数据库工具；派生索引敢删敢重建，维护负担低。' }
+    };
+
+    const DECISIONS = [
+      { num: '01', title: '取消「重要度（1–10 分）」与钉选', why: '前置筛选后留下的卡几乎都重要，分数普遍挤在 6–10 分失去区分度；且“值不值得记”“此刻相不相关”“适不适合忽然想起”本就是三件不同的事。', instead: '入库卡片一律平等；相关性交给检索，偶然浮现交给单个布尔开关 allow_resurface，长期核心共识交由前端常驻长记忆。', whenNeed: '若系统自动收录海量日常流水账且无常驻长记忆层，重要度分档依然很有用。' },
+      { num: '02', title: '取消「V/A 情绪两轴静态评分」', why: '同一段经历在当下、说开后和几个月后回看会产生不同感受，用存盘时的两个静态死数字永久定性，难以代表今天的理解。', instead: '物理移除卡片 V/A 字段，保留正文里的自然情绪叙述；仅在当轮对话实时判别临时情绪（normal / low / angry）以决定避雷或暂停浮现。', whenNeed: '若主打情绪曲线可视化或按情绪共鸣检索相似心境往事，保留 V/A 更合适。' },
+      { num: '03', title: '关闭「时间衰减（遗忘曲线）」', why: '记忆已过前置人工筛选，库里没有无意义流水账；珍贵的早期经历不应只因很久没刚好聊到就被算法自动淡出。', instead: '关闭自动衰减，全部已筛卡片平等留在候选池；配合离线固定评测集，随库容增长定期重新标定检索门槛。', whenNeed: '若全自动写入大量临时状态或闲聊，时间衰减有助于控制膨胀、沉淀噪音。' },
+      { num: '04', title: '取消「自动合并」，改为只追加无损写入', why: '自动调用模型把旧卡和新卡揉成一篇，容易改坏原话措辞、误把两件相似但不同时间的经历合二为一，也会引起浮现开关冲突。', instead: 'Append-Only 无损新建；检测到相似旧卡时仅在回执里给出提示，是否合并或编辑完全交由人来拍板。', whenNeed: '若管理联系人、偏好配置等客观事实表，自动覆盖合并能有效减少冗余。' },
+      { num: '05', title: '用「三路 RRF + 规则重排」替代 Neural Reranker', why: '实测精选库的主要痛点是边缘日期卡漏召回而非海量噪音；纯语义 Reranker 对精确日期不敏感，且在 2 核 4G 环境下每轮额外增加延迟与成本。', instead: '字面 + bge-m3 + FTS5 三路 RRF 融合 + 0.60 门槛 + 确定性规则重排（日期 +0.12 且免门槛、标题点名 +0.4）。', whenNeed: '若库容达数千上万且未人工预筛、经常召回字面像但无关的噪音卡，Reranker 收益极大。' },
+      { num: '06', title: '用「人工事件组 + 门牌 + [展开]」替代自动聚类与 MCP', why: '自动聚类容易把语气像但无关的卡绑成一组；重型 MCP 多步工具调用会增加请求往返，也受不同模型 Function Calling 稳定度限制。', instead: '人工策展事件组（未来支持 HITL 草稿建议）+ 首次给 ≤300 字门牌与 1 张代表卡 + 隐藏暗语 [展开:组名] 下轮补 ≤3 张未读卡。', whenNeed: '若需跨多客户端在单轮内深度翻阅工作项目、文档与网页，完整 MCP 与自动组织更强大。' },
+      { num: '07', title: '解耦式低频主动浮现，且不做“使用回执”追踪', why: '浮现挂在普通检索里会被寒暄入口闸一起拦截；若追踪模型“有没有说出口”，容易把系统异化为强迫表演记忆力的打卡工具。', instead: '独立于普通召回运行（冷却 ≥48h、心情 normal、冷门老卡轻加权），附带“合适就提，不合适可忽略”的柔性提示。', whenNeed: '若希望精确统计每条记忆的转化率与曝光消费比，使用回执机制会很有价值。' },
+      { num: '08', title: '阅后即焚注入的三个实测防坑设计', why: '非持久化注入不会把记忆卡写入聊天历史。若按轮次死板去重、固定拼接多轮消息搜卡或丢弃标题，用户追问细节时极易出现吞卡、被前文带偏或答不出标题的问题。', instead: '① 去重改为检查正文是否真在近期消息里（不在就重推，无出处时诚实说明不自我否定）；② ≥20 字长句独立检索，短句才拼前文；③ 注入保留「日期 + 《标题》 + 正文」。', whenNeed: '凡是采用非持久化（阅后即焚）注入保缓存的网关架构，都强烈建议一次性配上这三条防坑机制。' }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: '全部' }, { id: 'shell', label: '外壳与系统' }, { id: 'context', label: '上下文与缓存' },
+      { id: 'search', label: '检索与排序' }, { id: 'resurface', label: '浮现与防复读' }, { id: 'storage', label: '存储与组织' }, { id: 'eval', label: '评测与容错' }
+    ];
+
+    const TERMS = [
+      { term: 'Harness', cn: '外壳程序 / 编排外壳', cat: 'shell', plain: '套在大模型外面的“执行外壳”。模型本身只负责生成文字，读取文件、拼装记忆、调度工具等外围协作由 Harness 完成。', example: '各类 AI 客户端、本地代理程序或记忆网关，本质都是不同形态的 Harness。', status: 'used', statusText: '示例：网关即轻量外壳' },
+      { term: 'Gateway', cn: '网关 / 中转层', cat: 'shell', plain: '位于聊天客户端与大模型 API 之间的中转服务，负责记忆注入、密钥切换、格式适配与响应转发。', example: '切换不同模型厂商时，客户端界面不用大改，只需调整网关路由。', status: 'used', statusText: '示例：已采用' },
+      { term: 'MCP (Model Context Protocol)', cn: '模型上下文协议 / 工具标准插座', cat: 'shell', plain: '开放的通用工具协议，让模型统一接入外部工具（查记忆库、看图、查日历等）。', example: '适合需要跨多客户端让模型按需主动调用多步工具的场景。', status: 'alt', statusText: '示例：文本标记替代' },
+      { term: 'Tool Use / Function Calling', cn: '工具调用', cat: 'shell', plain: '模型回复到一半暂停，向系统发出“调用某工具”的指令，拿到结果后再继续作答。', example: '适合多步查询与交互；代价是多一次请求往返并依赖模型的工具能力。', status: 'alt', statusText: '示例：流尾标记替代' },
+      { term: 'SSE (Server-Sent Events)', cn: '流式推送 / 逐字输出', cat: 'shell', plain: '服务端边生成边分段推送文字，实现打字机式的实时显示体验。', example: '网关“SSE 透传”指原样实时转发每一行内容与结束标记。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Provider Routing', cn: '多供应商路由', cat: 'shell', plain: '网关统一管理多家模型厂商的接口和密钥，按配置自动分发请求。', example: '同一份记忆库可无缝配合多家不同模型使用。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Local-First', cn: '本地优先', cat: 'shell', plain: '核心数据优先保存在用户自己的电脑或个人服务器中，而非仅存于第三方云端。', example: '模型和客户端可随时更换，长期数据始终归用户掌控。', status: 'used', statusText: '示例：自有服务器存盘' },
+      { term: 'Source of Truth vs Derived Layer', cn: '权威真源 vs 派生层', cat: 'shell', plain: '“真源”是需妥善保管的原始正本；“派生层”是据此生成的索引视图，损坏时可随时重建。', example: '原始 Markdown 卡片是真源；日期表、FTS5、向量缓存是派生层。', status: 'used', statusText: '示例：核心存储原则' },
+      { term: 'Context / Context Window', cn: '上下文 / 对话窗口', cat: 'context', plain: '模型这一轮能看到的全部文本范围，窗口之外的信息模型当前不可见。', example: '每轮请求都会把人设、召回记忆和近期聊天重新放进上下文。', status: 'used', statusText: '示例：核心概念' },
+      { term: 'Sliding Window', cn: '滑动窗口 / 近期原文滑窗', cat: 'context', plain: '始终保留最近 N 条原始消息，更早的对话滑出窗口，需要时由记忆库补位。', example: '兼顾近期对话语气完整与每轮请求的字数控制。', status: 'used', statusText: '示例：50～70 条滑窗' },
+      { term: 'System Prompt', cn: '系统提示词', cat: 'context', plain: '放在对话最开头的全局说明，用来定义角色设定、长期背景和行为边界。', example: '稳定的核心人设与长期共识通常放在这里。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Prompt Cache / Prefix Cache', cn: '提示词缓存 / 前缀缓存', cat: 'context', plain: '只要连续请求的开头一大段文本逐字节不变，服务商就能复用之前的计算结果，省费用且更快。', example: '若开头频繁变动内容，容易导致前缀缓存无法命中。', status: 'used', statusText: '示例：重点优化项' },
+      { term: 'Cache Breakpoint', cn: '缓存断点 / 分界点', cat: 'context', plain: '上下文排布的分界线：断点前放固定不变的内容吃缓存，断点后放每轮变化的动态记忆。', example: '兼顾前缀缓存命中率与每轮按需召回。', status: 'used', statusText: '示例：已采用' },
+      { term: 'TTL (Time To Live)', cn: '缓存有效期', cat: 'context', plain: '前缀缓存在服务端保留的时长（常见约 5 分钟），有效期内连续对话可复用。', example: '间隔较久后再开聊，第一轮通常会重新建立缓存。', status: 'used', statusText: '示例：缓存常识' },
+      { term: 'Ephemeral Injection', cn: '非持久化注入 / 临时上下文', cat: 'context', plain: '本轮召回的记忆只临时注入当次请求，不写进永久聊天历史，下轮重新组装。', example: '避免历史对话里反复残留过时的记忆片段。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Token', cn: '词元 / 文本计费单位', cat: 'context', plain: '大模型计算文本长度的基本单位（中文约 1～2 字折合 1 个 Token）。', example: '限制条数或先给摘要门牌，都是在合理控制 Token 预算。', status: 'used', statusText: '示例：预算指标' },
+      { term: 'RAG (Retrieval-Augmented Generation)', cn: '检索增强生成', cat: 'search', plain: '类似“开卷考试”：先从外部库检索相关资料作为参考，再让 AI 结合资料作答。', example: '大多数外置长期记忆系统在技术上都属于个性化 RAG。', status: 'used', statusText: '示例：整体范式' },
+      { term: 'Query', cn: '查询语句 / 检索词', cat: 'search', plain: '提交给记忆库用来搜索相关内容的那句话或那组关键词。', example: '长句通常独立检索防前文带偏，短句才拼上文解指代。', status: 'used', statusText: '示例：长短句分层' },
+      { term: 'Query Rewriting / Query 生成器', cn: '查询改写', cat: 'search', plain: '检索前先用小模型结合上下文理解话题、补全“那个/上次”等指代，改写成精准检索词。', example: '“上次那个店叫啥”结合上文改写为“蛋糕店 名称”。', status: 'used', statusText: '示例：门卫轻量使用' },
+      { term: 'Recall Gate / 哨兵', cn: '召回入口闸 / 门卫', cat: 'search', plain: '检索前的轻量判别环节，判断当前话语是否需要翻查记忆库，纯寒暄可直接跳过。', example: '遇到“早安”“在吗”时跳过查库，加快响应并减少干扰。', status: 'used', statusText: '示例：规则 + 小模型' },
+      { term: 'Embedding / Dense Retrieval', cn: '向量化 / 语义检索', cat: 'search', plain: '用向量模型（如 bge-m3）把文字转为代表“语义”的数字坐标，意思越像坐标越近。', example: '“手好冰”与“冬天揣兜暖手”字面零重合，但语义距离很近。', status: 'used', statusText: '示例：bge-m3' },
+      { term: 'Cosine Similarity', cn: '余弦相似度', cat: 'search', plain: '衡量两个语义坐标接近程度的指标（0 到 1，越接近 1 越相似）。', example: '用于给语义候选排序，并配合阈值过滤无关结果。', status: 'used', statusText: '示例：底层指标' },
+      { term: 'FTS5 / BM25', cn: '全文关键词检索', cat: 'search', plain: 'SQLite 内置的轻量全文检索引擎，按词频和稀缺度打分，擅长精确字面匹配。', example: '查特定人名、地名、昵称或少见专有名词时非常精准。', status: 'used', statusText: '示例：已采用' },
+      { term: 'jieba 分词 & Stopwords', cn: '中文切词 & 停用词过滤', cat: 'search', plain: '将中文连续文本切分为词，并过滤掉“的、了、感觉”等区分度低的高频泛词。', example: '加入自定义词典后可避免专有名词被误拆成单字。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Hybrid Retrieval', cn: '混合检索', cat: 'search', plain: '同时结合语义向量与关键词全文检索等多路方式，互相补盲。', example: '兼顾“意思相近”和“字面精准”。', status: 'used', statusText: '示例：三路混合' },
+      { term: 'RRF (Reciprocal Rank Fusion)', cn: '倒数排名融合', cat: 'search', plain: '将多个不同榜单合为总榜的算法：不直接相加原始分，而是按各榜名次融合，结果稳健。', example: '某条记录在向量榜排第 2、关键词榜排第 1，融合后名次靠前。', status: 'used', statusText: '示例：核心融合' },
+      { term: 'Reranker (Neural Reranker)', cn: '重排模型 / 二次精排', cat: 'search', plain: '初筛捞出一批候选后，由重排模型将问题与每条候选配对细读重新打分。', example: '在候选体量大、噪音多的场景下提升信噪比显著；需权衡延迟与成本。', status: 'skip', statusText: '示例：本场景未采用' },
+      { term: 'Rule-Based Re-Ranking', cn: '规则重排', cat: 'search', plain: '不调用额外重排模型，而是按人工设定的确定性规则（如日期加权、标题命中）调序。', example: '速度快、可解释性强，适合强依赖时间或明确线索的精选库。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Threshold / Relevance Floor', cn: '相关性门槛 / 分数下限', cat: 'search', plain: '设定的最低及格线，未达标的内容即使排第一也不会被注入。', example: '聊到新话题时可挡住相关度不足的旧记录。', status: 'used', statusText: '示例：0.60 门槛' },
+      { term: 'Top-K', cn: '取前 K 条', cat: 'search', plain: '限制单轮最多注入排在最前面的 K 条过线记录，控制上下文预算。', example: '常见设定如 Top-1、Top-3，按系统偏好决定。', status: 'used', statusText: '示例：最多 3 条' },
+      { term: 'Zero-Recall Friendly', cn: '允许零召回 / 宁缺毋滥', cat: 'search', plain: '没有足够相关的记忆时干脆返回 0 条，不从门槛之下凑数递补。', example: '普通闲聊返回空结果同样是理想的检索表现。', status: 'used', statusText: '示例：核心原则' },
+      { term: 'Cooldown', cn: '冷却机制', cat: 'resurface', plain: '刚推过的记忆或刚触发过的主动浮现，在设定间隔内不再重复触发。', example: '例如设定至少 48 小时冷却，让主动浮现保持克制自然的频率。', status: 'used', statusText: '示例：已采用' },
+      { term: 'Deduplication (Dedup)', cn: '去重 / 防复读', cat: 'resurface', plain: '检查待注入卡片正文是否真的还在当前对话消息里，在眼前则跳过，不在则放行重推。', example: '做“阅后即焚”注入时切忌只按请求轮次死板拦截，否则用户追问细节时卡会被误吞。', status: 'used', statusText: '示例：上下文真在去重' },
+      { term: 'Resurface', cn: '主动浮现 / 自发回想', cat: 'resurface', plain: '无明确查询话题时，以较低频率递出一条适合当下的旧记录，模拟自然想起。', example: '通常配合冷却、气氛判别以及“不合适可忽略”的柔性提示。', status: 'used', statusText: '示例：独立通道' },
+      { term: 'Cue / Associative Recall', cn: '联想线索', cat: 'resurface', plain: '入库时为每条记忆额外生成若干“什么情境下可能联想到它”的触发线索。', example: '适合做巧妙的场景联想；需要额外承担生成线索的模型开销。', status: 'skip', statusText: '示例：暂未接入' },
+      { term: 'Temperature (temp)', cn: '温度 / 随机度', cat: 'resurface', plain: '控制模型输出发散程度的参数：越高越有创意，设为 0 最趋向稳定一致。', example: '聊天回复保留适度温度，门卫分类等结构化判定常设为 0。', status: 'used', statusText: '示例：门卫锁 0' },
+      { term: 'Markdown + YAML Frontmatter', cn: '纯文本卡片 + 元数据头', cat: 'storage', plain: '顶部横线间存日期、标签、开关等属性，下方存正文，任何文本编辑器都可直接阅读。', example: '易读、易备份、不绑定专有数据库工具。', status: 'used', statusText: '示例：卡片格式' },
+      { term: 'SQLite', cn: '轻量单文件数据库', cat: 'storage', plain: '无需独立数据库服务，单文件即可支持多表查询、事务与全文检索。', example: '个人记忆库项目常用它做主库或 FTS5 索引库。', status: 'used', statusText: '示例：FTS5 索引' },
+      { term: 'Dehydration', cn: '脱水 / 事实抽取', cat: 'storage', plain: '后台小模型自动扫描聊天，提炼精简的结构化事实要点入库。', example: '省人工整理、适合高频自动记录；偏重原话语气时则常选直存原文。', status: 'skip', statusText: '示例：原文直存' },
+      { term: 'Append-Only', cn: '只追加写入', cat: 'storage', plain: '新内容作为新条目追加保存，不自动改写或覆盖已有原文。', example: '发现相似记忆时仅提示用户，避免自动合并改坏细节。', status: 'used', statusText: '示例：写入铁律' },
+      { term: 'Decay', cn: '衰减机制 / 遗忘曲线', cat: 'storage', plain: '长期未提及的记忆权重随时间下降，逐步归档或淡出召回。', example: '适合自动收录海量日常的系统沉淀噪音；前置人工筛选库常关闭。', status: 'skip', statusText: '示例：已关闭' },
+      { term: 'Valence / Arousal (V/A)', cn: '情绪效价 / 唤醒度两轴', cat: 'storage', plain: '用“积极/消极（V）”与“平静/激动（A）”两个维度刻画情绪坐标。', example: '适合情绪分析与情绪共鸣检索；若侧重正文描述也可不存静态分值。', status: 'skip', statusText: '示例：已移除' },
+      { term: 'Clustering / Leiden', cn: '自动聚类 / 社区发现', cat: 'storage', plain: '按相似度自动将大量记忆抱团分组（Leiden 为常见图聚类算法）。', example: '条目庞大时便于自动发现主题；希望精细把控边界时也可手动分组。', status: 'skip', statusText: '示例：手动建组' },
+      { term: 'Family / Volume / Arc / Storyline', cn: '家族 / 记忆卷 / 叙事卷 / 故事线', cat: 'storage', plain: '各系统对“多条相关记录组织成一段大经历”的常见命名，目标都是把跨天碎片串成脉络。', example: '一次跨天旅行或一个长期阶段可以串成一条故事线或一卷。', status: 'used', statusText: '示例：人工事件组' },
+      { term: 'Progressive Disclosure / Signpost / Hook', cn: '渐进式披露 / 门牌 / 指针', cat: 'storage', plain: '先给简短概览或目录指针，模型确实需要细节时再按需展开剩余内容。', example: '避免一提到长经历就把大量长文一次性塞满上下文。', status: 'used', statusText: '示例：门牌 + 展开' },
+      { term: 'HITL (Human-in-the-Loop)', cn: '人在回路 / 人工确认闭环', cat: 'storage', plain: '系统可以提出草稿或建议，但在关键节点保留由人审核与拍板的权限。', example: '如入库审核、冲突处理，或系统提议分组草稿由人确认。', status: 'used', statusText: '示例：核心原则' },
+      { term: 'Eval / Benchmark', cn: '评测集 / 基准测试集', cat: 'eval', plain: '收集一批真实问句及期望答案，每次调整参数或算法后跑分，量化检验改动效果。', example: '避免凭感觉调参，清晰观察命中率与误召回变化。', status: 'used', statusText: '示例：持续维护' },
+      { term: 'Negative Sample', cn: '负样本 / 应返回空样本', cat: 'eval', plain: '评测集中专门用来测“本不该召回记忆”的闲聊样本，检验系统是否过度触发。', example: '问日常普通问题时正确返回 0 条即为通过。', status: 'used', statusText: '示例：评测必备' },
+      { term: 'Fallback / Fail-Soft', cn: '兜底 / 柔性降级', cat: 'eval', plain: '辅助模块超时或异常时自动切备用路径或跳过该步骤，保证主对话不中断。', example: '门卫超时自动退回默认检索，浮现异常仅跳过浮现。', status: 'used', statusText: '示例：全链路容错' },
+      { term: 'Receipt / Watermark', cn: '回执 / 水位线', cat: 'eval', plain: '“回执”记录记忆实际被消费或采纳情况；“水位线”记录批处理已扫描位置，防止重扫。', example: '异步批处理与精细观测系统常用；轻量单向架构可按需取舍。', status: 'skip', statusText: '示例：暂未引入' }
+    ];
+
+    let currentMode = 'plain', currentNode = 'l3', activeCat = 'all', searchQuery = '', onlyUsed = false, userPinnedTheme = false;
+
+    function setTheme(theme, manual) {
+      if (manual) userPinnedTheme = true;
+      document.body.classList.toggle('theme-light', theme === 'light');
+      document.getElementById('btn-dark').classList.toggle('active', theme === 'dark');
+      document.getElementById('btn-light').classList.toggle('active', theme === 'light');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btn-plain').classList.toggle('active', mode === 'plain');
+      document.getElementById('btn-tech').classList.toggle('active', mode === 'tech');
+      document.querySelectorAll('[data-plain]').forEach(el => { el.textContent = mode === 'plain' ? el.getAttribute('data-plain') : el.getAttribute('data-tech'); });
+      document.querySelectorAll('[data-svg-plain]').forEach(el => { el.textContent = mode === 'plain' ? el.getAttribute('data-svg-plain') : el.getAttribute('data-svg-tech'); });
+      renderDetail();
+    }
+
+    function setTab(tab) {
+      if (!['memory', 'layers', 'flow', 'decisions', 'glossary'].includes(tab)) tab = 'memory';
+      ['memory', 'layers', 'flow', 'decisions', 'glossary'].forEach(id => {
+        document.getElementById('view-' + id).classList.toggle('hidden', id !== tab);
+        document.getElementById('tab-' + id).classList.toggle('active', id === tab);
+      });
+      document.getElementById('lang-switch-box').style.opacity = (tab === 'glossary' || tab === 'decisions') ? '0.4' : '1';
+      // 头部档案编号与英文大标题随页面优雅呼应
+      const codeMap = { memory: 'ARCHIVE · 01 / CONCEPT', layers: 'ARCHIVE · 02 / ENGINE', flow: 'ARCHIVE · 03 / LIFECYCLE', decisions: 'ARCHIVE · 04 / NOTES', glossary: 'GLOSSARY · APPENDIX' };
+      document.getElementById('archive-code').textContent = codeMap[tab];
+      document.getElementById('hero-en').textContent = tab === 'glossary' ? 'LEXICON' : 'VERDIGRIS';
+      document.getElementById('hero-script').textContent = tab === 'glossary' ? "Beginner's Guide" : 'Memory Architecture & Lexicon';
+      // 若用户未手动锁死主题，切词典自动黑白呼应成象牙浅灰，切回架构自动回深炭银雕
+      if (!userPinnedTheme) setTheme(tab === 'glossary' ? 'light' : 'dark', false);
+      if (location.hash !== '#' + tab) { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }
+    }
+
+    function selectNode(id) {
+      currentNode = id;
+      document.querySelectorAll('.node').forEach(el => el.classList.toggle('active', el.getAttribute('data-node') === id));
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const d = NODE_DETAILS[currentNode];
+      document.getElementById('detail-badge').textContent = d.badge;
+      document.getElementById('detail-title').textContent = currentMode === 'plain' ? d.plainTitle : d.techTitle;
+      document.getElementById('detail-summary').textContent = currentMode === 'plain' ? d.plainSummary : d.techSummary;
+      document.getElementById('detail-why').textContent = d.why;
+      document.getElementById('detail-points').innerHTML = d.points.map(p => `<li>${p}</li>`).join('');
+    }
+
+    function renderDecisions() {
+      document.getElementById('decisions-list').innerHTML = DECISIONS.map(d => `
+        <article class="glass-sub stack-sm" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="flex items-center gap-2"><span class="badge badge-hi serif-en">NOTE · ${d.num}</span><h3 class="serif-cn">${d.title}</h3></div>
+            <p class="small body-txt"><strong style="color:var(--fg);">为什么删减：</strong>${d.why}</p>
+            <p class="small body-txt"><strong style="color:var(--fg);">现在怎么做：</strong>${d.instead}</p>
+          </div>
+          <div class="small muted" style="padding-top:8px;border-top:1px solid var(--border);"><strong style="color:var(--fg);">什么场景仍建议保留：</strong>${d.whenNeed}</div>
+        </article>
+      `).join('');
+    }
+
+    function renderCategories() {
+      document.getElementById('cat-bar').innerHTML = CATEGORIES.map(c => `<button onclick="setCategory('${c.id}')" class="${c.id === activeCat ? 'active' : ''}">${c.label}</button>`).join('');
+    }
+
+    function setCategory(id) { activeCat = id; renderCategories(); renderCards(); }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = TERMS.filter(item => {
+        if (activeCat !== 'all' && item.cat !== activeCat) return false;
+        if (onlyUsed && item.status !== 'used') return false;
+        if (!q) return true;
+        return item.term.toLowerCase().includes(q) || item.cn.toLowerCase().includes(q) || item.plain.toLowerCase().includes(q) || item.example.toLowerCase().includes(q);
+      });
+      document.getElementById('glossary-count').textContent = `显示 ${filtered.length} / ${TERMS.length} 个词`;
+      const grid = document.getElementById('cards-grid'), empty = document.getElementById('empty-state');
+      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => `
+        <article class="glass stack-sm" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;">
+          <div class="stack-sm">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div><h3 class="serif-en" style="font-size:18px;letter-spacing:0.3px;">${item.term}</h3><div class="small serif-cn muted">${item.cn}</div></div>
+              <span class="badge ${item.status === 'used' ? 'badge-hi' : ''}">${item.statusText}</span>
+            </div>
+            <p class="small body-txt">${item.plain}</p>
+          </div>
+          <div class="glass-sub small muted"><strong style="color:var(--fg);">场景说明：</strong>${item.example}</div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderCards(); });
+    document.getElementById('only-used').addEventListener('change', e => { onlyUsed = e.target.checked; renderCards(); });
+    window.addEventListener('hashchange', () => setTab(location.hash.replace('#', '') || 'memory'));
+
+    renderDecisions(); renderCategories(); renderCards();
+    setMode('plain'); selectNode('l3'); setTheme('dark', false);
+    setTab(location.hash.replace('#', '') || 'memory');
+  </script>
+</body>
+</html>

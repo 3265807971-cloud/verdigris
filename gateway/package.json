@@ -1,0 +1,19 @@
+{
+  "name": "verdigris-gateway",
+  "version": "1.0.0",
+  "description": "Cache-aware, model-agnostic memory proxy gateway for Verdigris (0 local AI models)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check memory.js && node --check card_tags.js && node --check clock_tail.js && node --check recall_log.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  },
+  "optionalDependencies": {
+    "nodejieba": "^3.5.8"
+  }
+}

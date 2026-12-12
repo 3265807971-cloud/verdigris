@@ -1,0 +1,50 @@
+# Verdigris Engine 配置示例（已脱敏，部署时请通过环境变量注入密钥）
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+
+storage:
+  cards_dir: "./data/cards"
+  index_inputs_dir: "./data/index_inputs"
+  derived_index_dir: "./data/index"
+  state_dir: "./data/state"
+
+recall_gate:
+  enabled: true
+  provider: "deepseek"
+  model: "deepseek-chat"
+  temperature: 0.0
+  timeout_seconds: 1.8
+  short_text_skip_len: 12
+  recall_keywords_force_search:
+    - "还记得"
+    - "上次"
+    - "之前说过"
+    - "那次"
+
+retrieval:
+  embedding_model: "bge-m3"
+  rrf_k: 60
+  score_threshold: 0.60
+  max_cards: 3
+  allow_zero_recall: true
+  date_boost: 0.12
+  title_exact_boost: 0.40
+  mood_filter_tags_when_low_or_angry:
+    - "甜蜜"
+    - "日常调情"
+
+resurface:
+  enabled: true
+  cooldown_hours: 48
+  min_age_days: 30
+  trigger_probability: 0.50
+  exclude_recent_count: 20
+  cold_card_light_boost: true
+  require_mood: "normal"
+
+write_policy:
+  append_only_no_merge: true
+  max_writes_per_turn: 2
+  similarity_advisory_threshold: 0.75

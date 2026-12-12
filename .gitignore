@@ -1,0 +1,37 @@
+# Runtime secrets & local configs
+.env
+.env.*
+engine/config.yaml
+gateway/gateway.config.json
+gateway/config.json
+
+# Runtime memory data, derived indexes & logs
+data/
+engine/data/
+gateway/recall_log/
+state/
+index/
+*.db
+*.db-shm
+*.db-wal
+*.db.sig
+*.lock
+*.jsonl
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
